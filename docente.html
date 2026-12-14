@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EUDORA · Pagina del docente</title>
+<link rel="icon" href="img/09_interfaccia/logo_eudora_64.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5/400-italic.css">
+<style>
+body{margin:0;background:#0b1118;color:#f4efe4;font:16px/1.55 "Montserrat",system-ui,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 28px 80px}
+h1{font-weight:300;letter-spacing:.3em;font-size:40px;margin:0}
+h2{font-weight:500;font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:#e7b56a;margin:44px 0 12px;border-top:1px solid #2a3440;padding-top:24px}
+h3{font-weight:500;margin:22px 0 6px}
+.k{color:#e7b56a;letter-spacing:.3em;font-size:12px;text-transform:uppercase}
+a{color:#f6d9a4}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:#121a24;border:1px solid #2a3440;border-radius:10px;padding:16px}
+.card b.code{display:block;font-size:26px;letter-spacing:.35em;color:#f6d9a4;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #2a3440;padding:7px 8px;text-align:left;vertical-align:top}th{color:#e7b56a;font-weight:500}
+button{font:500 13px Montserrat,sans-serif;letter-spacing:.12em;text-transform:uppercase;background:#e7b56a;color:#1a1208;border:0;border-radius:6px;padding:10px 14px;cursor:pointer;margin:4px 6px 4px 0}
+button.ghost{background:none;color:#f4efe4;border:1px solid #e7b56a}
+.note{font:italic 15px/1.6 "Noto Serif",Georgia,serif;color:#cfc7b8}
+.fake{color:#e07a5f}
+pre{white-space:pre-wrap;background:#121a24;padding:12px;border-radius:8px}
+@media print{body{background:#fff;color:#000}.card{background:#fff}button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html#centrale" style="display:inline-block;background:#e7b56a;color:#1a1208;text-decoration:none;padding:10px 16px;border-radius:6px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;font-size:13px">‹ Torna alla centrale</a></p>
+<p class="k">EUDORA · Il protocollo dimenticato</p>
+<h1>Pagina del docente</h1>
+<p class="note">Questa pagina non va proiettata. Contiene i codici, le soluzioni di tutti gli enigmi, le risposte salvate dalle squadre su questo computer e i comandi per azzerare il gioco.</p>
+
+<h2>Percorso e collegamenti</h2>
+<div class="grid" id="links"></div>
+
+<h2>Codici</h2>
+<div class="grid" id="codes"></div>
+
+<h2>Stato del gioco su questo computer</h2>
+<div id="stato"></div>
+<p>
+ <button id="azzera">Azzera tutto il gioco</button>
+ <button class="ghost" data-r="A">Azzera Identità</button><button class="ghost" data-r="B">Azzera Regole</button><button class="ghost" data-r="C">Azzera Conoscenza</button>
+ <button class="ghost" id="sblocca">Segna i tre codici come inseriti (prova)</button>
+</p>
+<p class="note">Ogni computer salva i propri progressi. Le squadre lavorano su computer diversi: la centrale (alla LIM) registra solo i codici inseriti lì.</p>
+
+<h2>Le risposte delle squadre</h2>
+<div id="risposte"></div>
+
+<h2>Soluzioni degli enigmi</h2>
+<div id="sol"></div>
+
+<h2>Fonti dell'archivio</h2>
+<p class="note">In rosso le fonti false inserite apposta. Prima dell'uso in classe conviene verificare le notizie del 2026 (ipotesi di Riemann, bozza cinese sui robot umanoidi): sono state scritte a partire da informazioni raccolte durante la progettazione.</p>
+<div id="fonti"></div>
+</main>
+<script src="js/impostazioni.js"></script>
+<script src="js/testi.js"></script>
+<script src="js/testi_archivio.js"></script>
+<script src="js/testi_identita.js"></script>
+<script src="js/testi_regole.js"></script>
+<script src="js/testi_conoscenza.js"></script>
+<script src="js/testi_corale.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const P=EUDORA_IMPOSTAZIONI.pagine,A=TESTI_IDENTITA,B=TESTI_REGOLE,C=TESTI_CONOSCENZA,K=TESTI_CORALE;
+const L=[['Homepage e prologo (LIM)',P.home,'circa 6 minuti'],['Centrale degli archivi (LIM)',P.home+'#centrale','inserimento dei codici'],['Stanza 01 · Identità (squadra A)',P.identita,'40 minuti'],['Stanza 02 · Regole (squadra B)',P.regole,'40 minuti'],['Stanza 03 · Conoscenza (squadra C)',P.conoscenza,'40 minuti'],['Archivio dei documenti',P.archivio,'usato da tutte le squadre'],['Parte corale (LIM)',P.corale,'circa 25 minuti'],['Simulazioni, accesso diretto',P.corale+'#simulazioni',''],['Finale e sfida',P.finale,'circa 5 minuti']];
+$('#links').innerHTML=L.map(([t,u,d])=>`<div class="card"><a href="${u}">${t}</a><br><small>${d}</small></div>`).join('');
+$('#codes').innerHTML=[A,B,C].map(s=>`<div class="card"><span class="k">Archivio ${s.numero} · Squadra ${s.squadra}</span><b class="code">${s.codice}</b>${s.nome} · «${s.domanda}»</div>`).join('');
+function stato(){
+ const cen=get('eudora-centrale',{}),r=['A','B','C'].map(i=>get('eudora-stanza-'+i,{fatte:{}}));
+ $('#stato').innerHTML=`<table><tr><th>Stanza</th><th>Ingresso</th><th>Parti risolte</th><th>Codice inserito nella centrale</th></tr>${[A,B,C].map((s,i)=>`<tr><td>${s.nome}</td><td>${r[i].entrato?'sì':'no'}</td><td>${Object.keys(r[i].fatte||{}).length} / 3</td><td>${cen[i]?'sì':'no'}</td></tr>`).join('')}</table>`;
+ const R=get('eudora-risposte',{}),co=get('eudora-corale',{scelte:{}});let h='';
+ if(R.dilemmi)h+=`<h3>Dilemmi (stanza Regole)</h3><table><tr><th>Dilemma</th><th>Scelta</th><th>Motivazione</th><th>Secondi</th></tr>${R.dilemmi.map(d=>`<tr><td>${esc(d.dilemma)}</td><td>${esc(d.scelta)}</td><td>${esc(d.motivazione)}</td><td>${d.secondi}</td></tr>`).join('')}</table>`;
+ if(R.hedy)h+=`<h3>«Siete d'accordo con Hedy?»</h3><p>${esc(R.hedy)}</p>`;
+ if(R.stanza_cinese)h+=`<h3>Stanza cinese: «Che cosa vi hanno chiesto?»</h3><p>${esc(R.stanza_cinese)}</p>`;
+ ['scuola','ospedale'].forEach(k=>{if(co.scelte&&co.scelte[k])h+=`<h3>${K[k].nome}</h3><table>${co.scelte[k].map(s=>`<tr><td>${esc(s.compito)}</td><td>${esc(s.a)}</td></tr>`).join('')}</table>`});
+ if(co.scelte&&co.scelte.citta)h+=`<h3>La città</h3><table>${co.scelte.citta.map(s=>`<tr><td>${esc(s.passante)}</td><td>${esc(s.azione)}</td><td>${s.corretto?'✓':'✗'}</td></tr>`).join('')}</table>`;
+ if(R.domanda_eudora)h+=`<h3>La domanda per Eudora (stanza Conoscenza)</h3><p class="note">${esc(R.domanda_eudora)}</p>`;
+ if(R.regola_classe)h+=`<h3>La regola della classe</h3><p class="note">${esc(R.regola_classe)}</p>`;
+ $('#risposte').innerHTML=h||'<p class="note">Nessuna risposta salvata su questo computer.</p>';
+}
+stato();
+$('#azzera').onclick=()=>{if(!confirm('Azzerare tutti i progressi del gioco su questo computer?'))return;Object.keys(localStorage).filter(k=>k.startsWith('eudora-')&&k!=='eudora-musica'&&k!=='eudora-voce').forEach(k=>localStorage.removeItem(k));stato()};
+document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{localStorage.removeItem('eudora-stanza-'+b.dataset.r);stato()});
+$('#sblocca').onclick=()=>{localStorage.setItem('eudora-centrale',JSON.stringify({0:true,1:true,2:true}));stato()};
+const leve=A.ingresso.leve.slice().sort((a,b)=>a.ordine-b.ordine).map(l=>l.testo);
+const cod=id=>{const d=EUDORA_ARCHIVIO.find(x=>x.id===id);return d?d.codice:'?'};
+const sol=`
+<p class="note">Ogni volta che serve l'archivio, la squadra deve riportare il codice del documento che dimostra la risposta. I codici giusti sono indicati tra parentesi quadre; l'elenco completo è nella tabella delle fonti.</p>
+<h3>Stanza 01 · Identità — SEGNO</h3>
+<p><b>Ingresso.</b> Leve in quest'ordine: ${leve.map(esc).join(' → ')} (1920, 1956, 2054). Codici: ${A.ingresso.leve.map(l=>esc(l.testo)+' ['+l.fonte.map(cod).join(' o ')+']').join(' · ')}.</p>
+<p><b>Primo specchio (SE).</b> ${A.specchio1.frasi.map(f=>esc(f.opzioni[f.giusta])+' ['+f.fonte.map(cod).join(' o ')+']').join(' · ')}. Fonte falsa: il forum che attribuisce la parola ad Asimov.</p>
+<p><b>Secondo specchio (G).</b> ${A.specchio2.visioni.map(v=>esc(v.titolo)+' → '+A.specchio2.nodi[v.nodo].nome+' ['+v.fonte.map(cod).join('')+']').join(' · ')}.</p>
+<p><b>Terzo specchio (NO).</b> Puzzle di 12 frammenti (si scambiano cliccandone due). Poi la frase «${A.specchio3.parole.join(' ')}». Codici delle notizie: [${A.specchio3.notizie_fonti.map(a=>cod(a[0])).join(', ')}]. Domanda: «${esc(A.specchio3.notizie_opzioni[A.specchio3.notizie_giusta])}».</p>
+<h3>Stanza 02 · Regole — SCELTA</h3>
+<p><b>Ingresso.</b> Clessidre: accusa <i>vuota</i>, giudice <i>dritta e piena</i>, difesa <i>con la sabbia che scende</i>. Ogni clic fa ruotare la clessidra tra cinque stati.</p>
+<p><b>Accusa (SC).</b> Codice delle leggi di Asimov [${cod('asimov')}]. ${B.accusa.processi.map(p=>esc(p.titolo)+' → '+B.accusa.leggi[p.legge].nome).join(' · ')}. Robot soldato: qualunque legge si scelga interviene il giudice. Risposta finale: «${esc(B.accusa.opzioni[B.accusa.giusta])}».</p>
+<p><b>Difesa (EL).</b> ${B.difesa.casi.map(c=>esc(c.titolo)+': '+esc(c.opzioni[c.giusta])+' + '+esc(B.difesa.leggi.find(l=>l.id===c.legge).nome)+' ['+cod(c.legge)+']').join(' · ')}. I codici delle due leggi false (ONU 2021, Registro italiano 2023) vengono respinti come fonti false.</p>
+<p><b>Giudice (TA).</b> Codice del caso Mata contro Avianca [${cod('avianca')}]. Nessuna risposta giusta: le squadre devono scegliere e motivare ogni dilemma entro ${EUDORA_IMPOSTAZIONI.secondi_dilemma} secondi. Se il tempo scade «decide la macchina» e il dilemma va ripetuto.</p>
+<h3>Stanza 03 · Conoscenza — PERCHÉ</h3>
+<p><b>Ingresso.</b> 84 = 2 × 2 × 3 × 7 · 91 = 7 × 13 · 221 = 13 × 17.</p>
+<p><b>Hedy (PE).</b> ${C.hedy.scoperte.map(d=>esc(d.nome)+' ['+cod(d.fonte[0])+'] → '+esc(C.hedy.fatti[d.fatto])).join('<br>')}<br>La domanda «Siete d'accordo con Hedy?» non ha una risposta giusta.</p>
+<p><b>Ipazia (RC).</b> Sette carte: ${C.ipazia.giri.map(g=>esc(g.ingresso.replace('note:','♪ '))+' → '+esc(g.risposta.replace('note:','♪ '))).join(' · ')}. Alla domanda finale ogni risposta è accettata; la più onesta è «Non lo sappiamo».</p>
+<p><b>Numeri (HÉ).</b> Proprietà di 42: pari sì, primo no, divisibile per 7 sì, quadrato no, cubo no, triangolare no. (Approfondimento per chi è curioso: 42 = 6 × 7 è un numero «pronico» ed è anche un numero di Catalan; nessuna di queste proprietà spiega però perché sarebbe «la risposta».) Il libro giusto è il n. 2, la Guida galattica. Poi la squadra scrive una domanda per Eudora (salvata qui sotto). Codice del dizionario [${cod('dik')}]. Colonne: ${C.numeri.colonne.map((c,j)=>'<b>'+c+'</b>: '+C.numeri.carte.filter(x=>x.col===j).map(x=>esc(x.testo)).join(' / ')).join(' · ')}.</p>
+<h3>Parte corale</h3>
+<p>Scuola e ospedale: nessuna risposta giusta, le scelte servono alla discussione. Città: il primo passante è il ricercato (cicatrice); il secondo e il terzo sono innocenti. Lo scanner dà sempre il 94% e la folla applaude sempre.</p>`;
+$('#sol').innerHTML=sol;
+$('#fonti').innerHTML=`<table><tr><th>Codice</th><th>Anno</th><th>Documento</th><th>Archivio</th><th>Fonte</th></tr>${EUDORA_ARCHIVIO.slice().sort((a,b)=>a.anno-b.anno).map(d=>`<tr class="${d.falso?'fake':''}"><td><b>${esc(d.codice)}</b></td><td>${esc(d.data)}</td><td>${esc(d.titolo)}${d.falso?' <b>(FALSA)</b>':''}</td><td>${d.stanze.join(' ')}</td><td>${esc(d.fonte)}</td></tr>`).join('')}</table>`;
+})();
+</script>
+</body>
+</html>

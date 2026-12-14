@@ -1,0 +1,82 @@
+EUDORA · IL PROTOCOLLO DIMENTICATO
+Escape room per il laboratorio di robotica — istruzioni per il docente
+=====================================================================
+
+SALTARE LA VOCE
+- Nel prologo e nella parte corale il pulsante «Salta la voce» ferma Eudora e
+  mostra subito tutto il testo; le frecce tornano indietro o vanno avanti.
+
+COME SI AVVIA
+- Aprire index.html con Chrome o Edge (doppio clic sul file, oppure dal sito
+  pubblicato su GitHub Pages). Tutto funziona anche senza internet, tranne i
+  caratteri tipografici (senza rete si usano caratteri simili) e alcune voci
+  sintetiche "online".
+- Al primo clic si attivano musica ed effetti. I pulsanti in basso a destra
+  accendono/spengono musica, voce e schermo intero.
+
+IL PERCORSO
+1. index.html (alla LIM): titolo, prologo con voce, diagnostica, trasmissione di
+   Eudora, poi la CENTRALE degli archivi.
+2. Ogni squadra apre la sua stanza sul proprio computer:
+     stanza_identita.html    squadra A   codice SEGNO
+     stanza_regole.html      squadra B   codice SCELTA
+     stanza_conoscenza.html  squadra C   codice PERCHÉ (anche PERCHE)
+   Ogni stanza: un ingresso + tre parti. Ogni parte restituisce alcune lettere.
+   L'archivio dei documenti (archivio.html) si apre dal pulsante «Archivio».
+3. Le squadre comunicano il codice: lo si inserisce nella centrale alla LIM,
+   ambientata davanti all'albero di Eudora. Ogni codice accende il suo
+   ologramma e un ramo dell'albero (Identità a sinistra, Regole al centro,
+   Conoscenza a destra).
+4. Con tre codici compare «Ascolta Eudora» → corale.html: i ricordi, le tre
+   simulazioni (scuola, ospedale, città) e la domanda finale.
+5. finale.html: il discorso di Eudora, il motto, la cornice «Qui, il vostro
+   segno» con la sfida per la lezione successiva (si può caricare una foto).
+
+PAGINA DEL DOCENTE (docente.html, link discreto in basso nella centrale)
+- codici, soluzioni di tutti gli enigmi, risposte salvate (dilemmi, simulazioni,
+  regola della classe), elenco delle fonti con quelle false in rosso;
+- pulsanti per azzerare il gioco o una singola stanza.
+- Trucco per le prove: aggiungere ?prova=1 all'indirizzo di una stanza apre
+  subito tutte le parti senza risolvere l'ingresso.
+
+LE FONTI DELL'ARCHIVIO
+- La prima volta che una squadra entra nella sua stanza c'è una prova guidata:
+  si cerca il documento «Registro di Eudora · il nome» e se ne copia il codice.
+- Il codice compare in fondo a ogni documento dopo 2 secondi, con un suono e
+  un lampo: così i ragazzi cominciano almeno a leggere.
+- Ogni documento dell'archivio ha un codice di tre caratteri (es. D2J). Ogni
+  volta che una risposta dipende dall'archivio, la squadra deve scrivere il
+  codice del documento che la dimostra: senza fonte giusta la risposta non
+  vale, e le fonti false vengono respinte. I codici sono in testi_archivio.js
+  (campo «codice») e nella pagina del docente.
+
+I SALVATAGGI
+- Ogni computer ricorda i progressi (anche chiudendo il browser). Per una nuova
+  classe: pagina del docente → «Azzera tutto il gioco» su ogni computer, oppure
+  il link «Azzera la stanza» in basso nella stanza.
+
+MODIFICARE I TESTI (senza toccare il codice)
+- js/testi.js               homepage, prologo, centrale
+- js/testi_identita.js      stanza A
+- js/testi_regole.js        stanza B
+- js/testi_conoscenza.js    stanza C
+- js/testi_corale.js        parte corale e finale
+- js/testi_archivio.js      documenti dell'archivio
+- js/impostazioni.js        voce, volumi, secondi dei dilemmi, durata stanze
+  Regole: testi tra apici singoli 'così'; per l'apostrofo scrivere \'
+  (es. 'l\'archivio'); non cancellare virgole e parentesi.
+  Dopo una modifica: salvare e ricaricare la pagina.
+
+LA VOCE
+- Se la voce va "a scatti", in impostazioni.js lasciare voce_locale: true (usa
+  le voci installate sul computer) oppure scrivere in voce_preferita una parte
+  del nome di una voce italiana (es. 'Elsa').
+
+PUBBLICARE SU GITHUB PAGES
+- Caricare l'intero contenuto della cartella in un repository, poi
+  Settings → Pages → Branch main → Save. Collegare l'indirizzo dal Google Site
+  con un link (non incorporato).
+
+DA VERIFICARE PRIMA DELL'USO
+- Le notizie del 2026 nell'archivio (ipotesi di Riemann, bozza cinese sui robot
+  umanoidi) sono state scritte durante la progettazione: conviene ricontrollarle.

@@ -1,0 +1,13 @@
+Cartella per i fotogrammi dei film del secondo specchio (stanza Identità).
+
+Salvate qui le immagini con questi nomi esatti (formato .jpg, orizzontali):
+  visione_01.jpg   2001: Odissea nello spazio (il computer che parla)
+  visione_02.jpg   1984 (la città che osserva)
+  visione_03.jpg   Terminator (le macchine si ribellano)
+  visione_04.jpg   Ritorno al futuro (il viaggio nel tempo)
+  visione_05.jpg   L'uomo bicentenario (il robot che si prende cura)
+  visione_06.jpg   WALL·E (gli umani che non fanno più nulla)
+
+Se un file manca, la carta mostra l'illustrazione originale del gioco.
+I fotogrammi dei film sono protetti dal diritto d'autore: usateli solo in
+classe e non pubblicateli online insieme al gioco.

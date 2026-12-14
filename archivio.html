@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EUDORA · Archivio dei documenti</title>
+<link rel="icon" href="img/09_interfaccia/logo_eudora_64.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/montserrat@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/noto-serif@5/400.css">
+<link rel="stylesheet" href="css/eudora.css">
+</head>
+<body>
+<main class="stage archive" id="stage" aria-label="Archivio dei documenti">
+ <div class="room-bg" style="background-image:url('img/03_archivio/archivio_sfondo.jpg');--luce:.5"></div>
+ <div class="room-veil"></div>
+ <header class="roomhead"><p class="kicker">Memoria di Eudora</p><h1>Archivio</h1><p class="q">«Ho ogni informazione, ma non so più che cosa sia vero.»</p></header>
+ <aside class="filters pane dark">
+  <h4>Cerca</h4>
+  <input id="q" type="search" placeholder="Una parola, un nome, un anno…" autocomplete="off">
+  <h4>Archivio</h4>
+  <div class="ch-opts" id="fStanza">
+   <button class="chip sel" data-v="">Tutti</button><button class="chip" data-v="A">Identità</button><button class="chip" data-v="B">Regole</button><button class="chip" data-v="C">Conoscenza</button>
+  </div>
+  <h4>Tipo di fonte</h4>
+  <div class="ch-opts" id="fTipo"></div>
+  <h4>Ordine</h4>
+  <div class="ch-opts" id="fOrd"><button class="chip sel" data-v="asc">Dal più antico</button><button class="chip" data-v="desc">Dal più recente</button></div>
+  <p class="count" id="count"></p>
+  <p class="tip">Ogni documento custodisce un <b>codice</b> di tre caratteri, che compare in fondo al documento dopo qualche secondo: intanto leggete. Nel gioco, per ogni risposta, dovrete riportare il codice del documento che la dimostra: senza fonte la risposta non vale. Attenzione: ci sono anche fonti false.</p>
+ </aside>
+ <section class="docs" id="docs" aria-label="Documenti"></section>
+ <nav class="roomnav"><a class="btn small primary" id="back" href="index.html#centrale"><span class="node"></span><span>Torna alla centrale</span></a></nav>
+
+ <section class="reader" id="reader" aria-live="polite">
+  <div class="scene-bg" style="background-image:url('img/03_archivio/archivio_tavolo.jpg')"></div>
+  <div class="sheets" id="sheets"></div>
+  <button class="btn small reader-more" id="rMore">+ Affianca un altro documento</button>
+  <button class="scene-close" id="rClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg><span>Archivio</span></button>
+ </section>
+</main>
+<script src="js/impostazioni.js"></script>
+<script src="js/testi_archivio.js"></script>
+<script src="js/ambiente.js"></script>
+<script src="js/motore.js"></script>
+<script src="js/archivio.js"></script>
+</body>
+</html>
